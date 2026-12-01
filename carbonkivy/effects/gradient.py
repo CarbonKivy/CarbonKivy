@@ -75,9 +75,10 @@ class GradientEffect(EventDispatcher):
 
     def __init__(self, **kwargs):
         self.canvas = RenderContext(
-            use_parent_projection=True, use_parent_modelview=True
+            use_parent_projection=True,
+            use_parent_modelview=True,
+            fs=GRADIENT_FS,
         )
-        self.canvas.shader.fs = GRADIENT_FS
         self.time = 0.0
 
         super().__init__(**kwargs)
