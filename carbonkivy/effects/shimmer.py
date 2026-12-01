@@ -9,7 +9,6 @@ from kivy.event import EventDispatcher
 from kivy.graphics import RenderContext
 from kivy.properties import BooleanProperty, ColorProperty, NumericProperty
 
-
 SHIMMER_FS = """
 $HEADER$
 uniform float time;
@@ -48,9 +47,10 @@ class ShimmerEffect(EventDispatcher):
 
     def __init__(self, **kwargs):
         self.canvas = RenderContext(
-            use_parent_projection=True, use_parent_modelview=True
+            use_parent_projection=True,
+            use_parent_modelview=True,
+            fs=SHIMMER_FS,
         )
-        self.canvas.shader.fs = SHIMMER_FS
         super().__init__(**kwargs)
 
         self.bind(shimmering=self._update_glsl_state)
