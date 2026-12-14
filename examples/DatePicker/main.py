@@ -41,7 +41,7 @@ class UI(CScreenManager):
 class HomeScreen(CScreen):
 
     def __init__(self, *args, **kwargs):
-        self.datepicker = CustomDatePicker(min_date=date.today(), max_date=date.today() + timedelta(days=30), current_year="2006")
+        self.datepicker = CustomDatePicker(min_date=date.today(), max_date=date.today() + timedelta(days=30), current_year="2026")
         super().__init__(*args, **kwargs)
 
 

@@ -34,7 +34,7 @@ class DeclarativeBehavior:
     __classnames = _Dict()
 
     def __init__(self, *args, **kwargs) -> None:
-        super(DeclarativeBehavior, self).__init__(*args, **kwargs)
+        super(DeclarativeBehavior, self).__init__(**kwargs)
         self.bind_update(*args, **kwargs)
         self.register_element(*args)
 
@@ -62,5 +62,8 @@ class DeclarativeBehavior:
                 self.add_widget(child)
                 if hasattr(child, "id") and child.id:
                     self.__ids[child.id] = child
+                if hasattr(child, "get_ids"):
+                    for widget_id, widget in child.get_ids().items():
+                        self.__ids[widget_id] = widget
                 if hasattr(child, "classname") and child.classname:
                     self.__classnames[child.classname] = child

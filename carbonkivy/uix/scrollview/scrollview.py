@@ -46,6 +46,6 @@ class ElasticScrollView(ScrollView):
 
 
 class CScrollView(
-    BackgroundColorBehaviorRectangular, ElasticScrollView, DeclarativeBehavior
+    DeclarativeBehavior, BackgroundColorBehaviorRectangular, ElasticScrollView
 ):
     pass

@@ -8,9 +8,9 @@ from carbonkivy.behaviors import BackgroundColorBehaviorRectangular, Declarative
 
 
 class CScreenManager(
-    BackgroundColorBehaviorRectangular, ScreenManager, DeclarativeBehavior
+    DeclarativeBehavior, BackgroundColorBehaviorRectangular, ScreenManager
 ):
 
-    def __init__(self, **kwargs):
-        super(CScreenManager, self).__init__(**kwargs)
+    def __init__(self, *args, **kwargs):
+        super(CScreenManager, self).__init__(*args, **kwargs)
         self.transition = FadeTransition(duration=0.05, clearcolor=[1, 1, 1, 0])

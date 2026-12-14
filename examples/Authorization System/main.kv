@@ -46,9 +46,17 @@
                 CTextInputLabel:
                     text: "Password"
                 CTextInput:
+                    id: auth_password
                     hint_text: "Enter your password"
+                    password: True
+                    multiline: False
                 CTextInputHelperText:
                     text: "minimum 8 characters"
+                CTextInputTrailingIconButton:
+                    icon: "view" if auth_password.password else "view--off"
+                    spacing: 0
+                    on_press:
+                        auth_password.password = not auth_password.password
 
         CLink:
             text_color: [0.2, 0.2, 0.9, 1]

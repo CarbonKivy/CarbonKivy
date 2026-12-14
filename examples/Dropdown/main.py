@@ -17,16 +17,28 @@ def set_softinput(*args) -> None:
 
 Window.on_restore(Clock.schedule_once(set_softinput, 0.1))
 
+from kivy.properties import ObjectProperty, StringProperty
+from kivy.uix.behaviors import ButtonBehavior
+
 from carbonkivy.app import CarbonApp
+from carbonkivy.behaviors import SelectableBehavior, SelectionBehavior
+from carbonkivy.uix.boxlayout import CBoxLayout
 from carbonkivy.uix.dropdown import CDropdown
 from carbonkivy.uix.screen import CScreen
 from carbonkivy.uix.screenmanager import CScreenManager
 
 
-class CustomDropdown(CDropdown):
+class RoleOption(ButtonBehavior, CBoxLayout, SelectableBehavior):
+    text = StringProperty()
 
-    def __init__(self, **kwargs) -> None:
-        super(CustomDropdown, self).__init__(**kwargs)
+
+class RoleDropdown(SelectionBehavior, CDropdown):
+    role = StringProperty("Admin")
+
+    def on_selected_items(self, *args) -> None:
+        for item in self.selected_items:
+            self.role = item.text
+        self.visibility = False
 
 
 class UI(CScreenManager):
@@ -34,14 +46,14 @@ class UI(CScreenManager):
 
 
 class HomeScreen(CScreen):
+    role_dropdown = ObjectProperty()
 
     def on_kv_post(self, base_widget: object) -> None:
-        self.filter_dropdown = CustomDropdown(master=self.ids.filter_btn)
+        self.role_dropdown = RoleDropdown(master=self.ids.filter_btn)
         return super().on_kv_post(base_widget)
 
 
 class myapp(CarbonApp):
-
     def __init__(self, *args, **kwargs) -> None:
         super(myapp, self).__init__(*args, **kwargs)
         self.load_all_kv_files(self.directory)

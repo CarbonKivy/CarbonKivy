@@ -6,7 +6,7 @@
 
             CStackLayout:
                 adaptive: [False, True]
-                padding: dp(16)
+                padding: dp(24)
                 spacing: dp(16)
 
                 CLabel:
@@ -15,7 +15,7 @@
 
                 CLabel:
                     markup: True
-                    text: f"The shell is perhaps the most crucial piece of any UI built with [color=#0f62fe]Carbon[/color]. It contains the shared navigation framework for the entire design system and ties the products in IBM’s portfolio together in a cohesive and elegant way. The shell is the home of the topmost navigation, where users can quickly and dependably gain their bearings and move between pages.\n\nThe shell was designed with maximum flexibility built in, to serve the needs of a broad range of products and users. Adopting the shell ensures compliance with IBM design standards, simplifies development efforts, and provides great user experiences. All IBM products built with Carbon are required to use the shell’s header.\n\nTo better understand the purpose and function of the UI shell, consider the “shell” of MacOS, which contains the Apple menu, top-level navigation, and universal, OS-level controls at the top of the screen, as well as a universal dock along the bottom or side of the screen. The Carbon UI shell is roughly analogous in function to these parts of the Mac UI. For example, the app switcher portion of the shell can be compared to the dock in MacOS."
+                    text: "The shell is perhaps the most crucial piece of any UI built with [color=#0f62fe]Carbon[/color]. It contains the shared navigation framework for the entire design system and ties the products in IBM’s portfolio together in a cohesive and elegant way. The shell is the home of the topmost navigation, where users can quickly and dependably gain their bearings and move between pages.\n\nThe shell was designed with maximum flexibility built in, to serve the needs of a broad range of products and users. Adopting the shell ensures compliance with IBM design standards, simplifies development efforts, and provides great user experiences. All IBM products built with Carbon are required to use the shell’s header.\n\nTo better understand the purpose and function of the UI shell, consider the “shell” of macOS, which contains the Apple menu, top-level navigation, and universal, OS-level controls at the top of the screen, as well as a universal dock along the bottom or side of the screen. The Carbon UI shell is roughly analogous in function to these parts of the Mac UI. For example, the app switcher portion of the shell can be compared to the dock in macOS."
 
     UIShell:
         id: left_panel_shell
@@ -24,7 +24,7 @@
             panel_shell: left_panel_shell
             visibility: shell_menu_btn.active
 
-            ScrollView:
+            CScrollView:
                 do_scroll_x: False
 
                 UIShellPanelLayout:
@@ -32,28 +32,28 @@
                     UIShellPanelSelectionLayout:
 
                         UIShellPanelSelectionItem:
-                            text: "Category title"
-                            left_icon: "incomplete"
+                            text: "Dashboard"
+                            left_icon: "dashboard"
                             right_icon: "chevron--down"
 
                         UIShellPanelSelectionItem:
-                            text: "Category title"
-                            left_icon: "incomplete"
+                            text: "Projects"
+                            left_icon: "folder"
                             right_icon: "chevron--down"
 
                         UIShellPanelSelectionItem:
                             default: True
-                            text: "Category title"
-                            left_icon: "incomplete"
+                            text: "Deployments"
+                            left_icon: "cloud--upload"
                             right_icon: "chevron--down"
 
                         UIShellPanelSelectionItem:
-                            text: "Link"
-                            left_icon: "incomplete"
+                            text: "Analytics"
+                            left_icon: "analytics"
 
                         UIShellPanelSelectionItem:
-                            text: "Link"
-                            left_icon: "incomplete"
+                            text: "Settings"
+                            left_icon: "settings"
 
     UIShell:
         id: right_panel_shell
@@ -61,6 +61,28 @@
         UIShellRightPanel:
             id: right_panel
             panel_shell: right_panel_shell
+
+            CBoxLayout:
+                orientation: "vertical"
+                padding: dp(16)
+                spacing: dp(12)
+
+                CLabel:
+                    text: "Notifications"
+                    style: "heading_03"
+                    color: app.text_on_color
+
+                CDivider:
+
+                CLabel:
+                    text: "All services operational."
+                    style: "body_01"
+                    color: app.text_on_color
+
+                CLabel:
+                    text: "CarbonKivy v0.0.6 docs synced."
+                    style: "helper_text_01"
+                    color: app.text_on_color
 
     UIShell:
         id: header_shell

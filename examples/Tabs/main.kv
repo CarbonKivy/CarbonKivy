@@ -6,6 +6,7 @@
         CScrollView:
             size_hint: 1, None
             height: tab_header.height
+            do_scroll_y: False
 
             CTabHeader:
                 id: tab_header
@@ -14,28 +15,28 @@
                 padding: dp(8)
 
                 CTabHeaderItem:
-                    primary_text: "Tab1"
-                    icon: "add--large"
-                    name_tab: "home"
+                    primary_text: "Dashboard"
+                    icon: "dashboard"
+                    name_tab: "dashboard"
                     selected: True
                     adaptive: [True, True]
 
                 CTabHeaderItem:
-                    primary_text: "Tab2"
-                    icon: "add--large"
-                    name_tab: "nope"
+                    primary_text: "Analytics"
+                    icon: "analytics"
+                    name_tab: "analytics"
                     adaptive: [True, True]
 
                 CTabHeaderItem:
-                    primary_text: "Tab3"
-                    icon: "add--large"
-                    name_tab: "hope"
+                    primary_text: "Deployments"
+                    icon: "cloud--upload"
+                    name_tab: "deployments"
                     adaptive: [True, True]
 
                 CTabHeaderItem:
-                    primary_text: "Tab4"
-                    icon: "add--large"
-                    name_tab: "dope"
+                    primary_text: "Settings"
+                    icon: "settings"
+                    name_tab: "settings"
                     adaptive: [True, True]
 
         CTabManager:
@@ -43,37 +44,77 @@
             size_hint: 1, 1
 
             CTab:
-                name: "home"
+                name: "dashboard"
 
-                CLabel:
-                    text: "Tab 1"
-                    halign: "center"
-                    color: app.text_primary
-                    pos_hint: {"center_y": 0.5}
+                CStackLayout:
+                    CBoxLayout:
+                        orientation: "vertical"
+                        padding: dp(24)
+                        spacing: dp(8)
+                        adaptive: [False, True]
 
-            CTab:
-                name: "nope"
+                        CLabel:
+                            text: "Dashboard View"
+                            style: "heading_04"
 
-                CLabel:
-                    text: "Tab 2"
-                    halign: "center"
-                    color: app.text_primary
-                    pos_hint: {"center_y": 0.5}
-
-            CTab:
-                name: "hope"
-
-                CLabel:
-                    text: "Tab 3"
-                    halign: "center"
-                    color: app.text_primary
-                    pos_hint: {"center_y": 0.5}
+                        CLabel:
+                            text: "Switch tabs above to transition smoothly between CTab screens."
+                            style: "body_01"
+                            color: app.text_secondary
 
             CTab:
-                name: "dope"
+                name: "analytics"
 
-                CLabel:
-                    text: "Tab 4"
-                    halign: "center"
-                    color: app.text_primary
-                    pos_hint: {"center_y": 0.5}
+                CStackLayout:
+                    CBoxLayout:
+                        orientation: "vertical"
+                        padding: dp(24)
+                        spacing: dp(8)
+                        adaptive: [False, True]
+
+                        CLabel:
+                            text: "Analytics View"
+                            style: "heading_04"
+
+                        CLabel:
+                            text: "Track request latency, throughput, and active users."
+                            style: "body_01"
+                            color: app.text_secondary
+
+            CTab:
+                name: "deployments"
+
+                CStackLayout:
+                    CBoxLayout:
+                        orientation: "vertical"
+                        padding: dp(24)
+                        spacing: dp(8)
+                        adaptive: [False, True]
+
+                        CLabel:
+                            text: "Deployments View"
+                            style: "heading_04"
+
+                        CLabel:
+                            text: "Monitor build status and regional rollout health."
+                            style: "body_01"
+                            color: app.text_secondary
+
+            CTab:
+                name: "settings"
+
+                CStackLayout:
+                    CBoxLayout:
+                        orientation: "vertical"
+                        padding: dp(24)
+                        spacing: dp(8)
+                        adaptive: [False, True]
+
+                        CLabel:
+                            text: "Settings View"
+                            style: "heading_04"
+
+                        CLabel:
+                            text: "Manage workspace preferences and notifications."
+                            style: "body_01"
+                            color: app.text_secondary

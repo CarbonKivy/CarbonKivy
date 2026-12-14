@@ -48,8 +48,8 @@ class CBaseLabel(AdaptiveBehavior, DeclarativeBehavior, Label):
 
     _font_size = NumericProperty(None, allownone=True)
 
-    def __init__(self, **kwargs) -> None:
-        super(CBaseLabel, self).__init__(**kwargs)
+    def __init__(self, *args, **kwargs) -> None:
+        super(CBaseLabel, self).__init__(*args, **kwargs)
 
     def on_kv_post(self, base_widget):
         self.canvas.remove_group("backgroundcolor-behavior-bg-color")

@@ -95,8 +95,8 @@ class CBaseButton(
 
     icon_font_size = NumericProperty()
 
-    def __init__(self, **kwargs) -> None:
-        super(CBaseButton, self).__init__(**kwargs)
+    def __init__(self, *args, **kwargs) -> None:
+        super(CBaseButton, self).__init__(*args, **kwargs)
 
     def on_font_size(self, *args) -> None:
         try:

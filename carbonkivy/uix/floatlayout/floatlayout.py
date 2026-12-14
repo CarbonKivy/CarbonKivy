@@ -12,9 +12,9 @@ from carbonkivy.behaviors import (
 
 
 class CFloatLayout(
+    DeclarativeBehavior,
     AdaptiveBehavior,
     BackgroundColorBehaviorRectangular,
     FloatLayout,
-    DeclarativeBehavior,
 ):
     pass

@@ -12,9 +12,9 @@ from carbonkivy.behaviors import (
 
 
 class CStackLayout(
+    DeclarativeBehavior,
     AdaptiveBehavior,
     BackgroundColorBehaviorRectangular,
     StackLayout,
-    DeclarativeBehavior,
 ):
     pass

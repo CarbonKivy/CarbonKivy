@@ -1,105 +1,73 @@
 <LoginScreen>:
+    LoginForm:
 
-    CStackLayout:
-        size_hint: 1, 1
-        spacing: dp(10)
-        padding: [dp(10), dp(10), dp(10), dp(10)]
-
-        CBoxLayout:
-            orientation: "horizontal"
-            adaptive: [False, True]
-            
-            CButtonGhost:
-                icon: "arrow--left"
-                spacing: 0
-
-        CScrollView:
-            LoginBoxLayout:
-
-<LoginBoxLayout@CBoxLayout>:
-    orientation: "vertical"
-    padding: [dp(16), dp(16), dp(16), dp(16)]
-    adaptive: [False, True]
-    spacing: dp(48)
-
-    CLabel:
-        text: "Login"
-        style: "heading_06"
-        halign: "center"
-        color: app.text_primary
+<LoginForm@ElasticScrollView>:
+    do_scroll_x: False
 
     CBoxLayout:
         orientation: "vertical"
-        spacing: dp(64)
         adaptive: [False, True]
+        padding: dp(24)
+        spacing: dp(48)
+
+        CLabel:
+            text: "Sign in"
+            style: "heading_05"
 
         CTextInputLayout:
-            CTextInput:
-                hint_text: "Enter your username"
             CTextInputLabel:
-                text: "Username"
-            CTextInputHelperText:
-                text: "Maximum 10 characters"
-
-        
-        CTextInputLayout:
-
+                text: "Email"
             CTextInput:
-                id: pwd_input
-                hint_text: "Enter your password"
-                password: True
+                id: email_input
+                hint_text: "name@domain.com"
+                input_type: "mail"
+                multiline: False
+            CTextInputHelperText:
+                text: "Enter your registered email"
+
+        CTextInputLayout:
             CTextInputLabel:
                 text: "Password"
+            CTextInput:
+                id: password_input
+                hint_text: "Enter password"
+                password: True
+                multiline: False
             CTextInputHelperText:
                 text: "Minimum 8 characters"
             CTextInputTrailingIconButton:
-                icon: "view--off" if pwd_input.password else "view"
+                icon: "view" if password_input.password else "view--off"
+                spacing: 0
                 on_press:
-                    pwd_input.password = (not pwd_input.password)
+                    password_input.password = not password_input.password
 
-    CBoxLayout:
-        spacing: dp(3)
-        adaptive: [False, True]
+        CBoxLayout:
+            adaptive: [False, True]
+            spacing: dp(12)
+
+            CCheckbox:
+                id: terms_check
+                pos_hint: {"center_y": 0.5}
+
+            CLabel:
+                text: "I accept the Terms of Service"
+                style: "body_compact_01"
+                pos_hint: {"center_y": 0.5}
+
+            CLink:
+                url: "https://github.com/CarbonKivy/CarbonKivy"
+                external: True
+                pos_hint: {"center_y": 0.5}
+                CLinkText:
+                    text: "Read"
+                CLinkIcon:
+                    icon: "arrow--up-right"
 
         CButtonPrimary:
-            text: "Login"
-            icon: "login"
+            text: "Continue"
+            icon: "arrow--right"
             role: "Large Productive"
-            size_hint_x: 0.5
-
-        CButtonSecondary:
-            text: "Signup"
-            icon: "user--profile"
-            role: "Large Productive"
-            size_hint_x: 0.5
-
-    CDivider:
-
-    CLabel:
-        text: "or continue with..."
-        style: "body_compact_02"
-        color: app.text_secondary
-        halign: "center"
-        adaptive: [False, True]
-
-    GridLayout:
-        cols:2
-        size_hint: 1, None
-        height: self.minimum_height
-
-        AnchorLayout:
-
-            CButtonGhost:
-                font_size: plex_48
-                text_color: app.text_primary
-                icon: "logo--github"
-                role: "2XL"
-                spacing: 0
-
-        AnchorLayout:
-
-            CButtonGhost:
-                font_size: plex_48
-                icon: "logo--facebook"
-                role: "2XL"
-                spacing: 0
+            size_hint_x: 1
+            cstate: "normal" if terms_check.active else "disabled"
+            on_press:
+                print("Signing in:", email_input.text)

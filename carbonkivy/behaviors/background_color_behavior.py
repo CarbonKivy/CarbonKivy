@@ -233,7 +233,10 @@ class BackgroundColorBehavior:
     _background_origin = ReferenceListProperty(_background_x, _background_y)
 
     def __init__(self, *args, **kwargs) -> None:
-        super(BackgroundColorBehavior, self).__init__(**kwargs)
+        if args and hasattr(self, "register_element"):
+            super(BackgroundColorBehavior, self).__init__(*args, **kwargs)
+        else:
+            super(BackgroundColorBehavior, self).__init__(**kwargs)
         self.bind(pos=self.update_background_origin)
 
     def on_bg_color(self, instance: object, color: list | str) -> None:

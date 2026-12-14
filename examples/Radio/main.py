@@ -8,6 +8,11 @@ resource_add_path(os.path.dirname(__file__))
 
 from kivy.clock import Clock
 from kivy.core.window import Window
+from kivy.lang import Builder
+
+from carbonkivy.app import CarbonApp
+from carbonkivy.uix.screen import CScreen
+
 
 def set_softinput(*args) -> None:
     Window.keyboard_anim_args = {"d": 0.2, "t": "in_out_expo"}
@@ -23,10 +28,10 @@ CScreen:
         pos_hint: {"center_x": 0.5, "center_y": 0.5}
 
         CRadioGroupLabel:
-            text: "Radio button group"
+            text: "Deployment region"
 
         CRadioGroupHelperText:
-            text: "Helper text"
+            text: "Select one primary region"
 
         CRadioGroup:
             id: group_master
@@ -39,9 +44,10 @@ CScreen:
                 CRadioButton:
                     pos_hint: {"center_y": 0.5}
                     group_master: group_master
+                    default: True
 
                 CRadioButtonLabel:
-                    text: "Radio button label"
+                    text: "us-east"
                     pos_hint: {"center_y": 0.5}
 
             CRadioItem:
@@ -51,7 +57,7 @@ CScreen:
                     group_master: group_master
 
                 CRadioButtonLabel:
-                    text: "Radio button label"
+                    text: "eu-central"
                     pos_hint: {"center_y": 0.5}
 
             CRadioItem:
@@ -61,14 +67,9 @@ CScreen:
                     group_master: group_master
 
                 CRadioButtonLabel:
-                    text: "Radio button label"
+                    text: "ap-south"
                     pos_hint: {"center_y": 0.5}
 """
-
-from kivy.lang import Builder
-
-from carbonkivy.app import CarbonApp
-from carbonkivy.uix.screen import CScreen
 
 
 class myapp(CarbonApp):

@@ -26,6 +26,18 @@ from kivy.uix.modalview import ModalView
 from kivy.uix.screenmanager import Screen
 from kivy.uix.scrollview import ScrollView
 
+frosted_vs = """
+$HEADER$
+varying vec2 v_glass_pos;
+
+void main(void) {
+    frag_color = color * vec4(1.0, 1.0, 1.0, opacity);
+    tex_coord0 = vTexCoords0;
+    v_glass_pos = vPosition.xy;
+    gl_Position = projection_mat * modelview_mat * vec4(vPosition.xy, 0.0, 1.0);
+}
+"""
+
 macos_shader = """
 #ifdef GL_ES
     precision highp float;
@@ -39,6 +51,7 @@ uniform vec2 position;
 uniform vec2 resolution;
 uniform vec4 color_overlay;
 uniform sampler2D texture1;
+varying vec2 v_glass_pos;
 
 float hash(vec2 p) {
     return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
@@ -46,7 +59,7 @@ float hash(vec2 p) {
 
 void main(void)
 {
-    vec2 uv = (gl_FragCoord.xy - position.xy) / resolution.xy;
+    vec2 uv = (v_glass_pos - position.xy) / max(resolution.xy, vec2(1.0));
     uv = clamp(uv, 0.0, 1.0);
     vec4 blurred_color = vec4(0.0);
     float weight_sum = 0.0;
@@ -57,7 +70,7 @@ void main(void)
         float r = sqrt(i + 0.5) / sqrt(ITERATIONS);
         float theta = i * golden_angle;
         vec2 offset = vec2(cos(theta), sin(theta)) * (r * blur_size);
-        offset.x *= resolution.y / resolution.x;
+        offset.x *= resolution.y / max(resolution.x, 1.0);
         float weight = exp(-r * r * 4.0); 
         blurred_color += texture2D(texture1, clamp(uv + offset, 0.0, 1.0)) * weight;
         weight_sum += weight;
@@ -69,7 +82,7 @@ void main(void)
     float luminance = dot(blurred_color.rgb, W);
     vec3 vibrant_color = mix(vec3(luminance), blurred_color.rgb, saturation);
 
-    float noise = (hash(gl_FragCoord.xy) - 0.5) * 0.03; 
+    float noise = (hash(uv * resolution.xy) - 0.5) * 0.03; 
     vibrant_color += noise * (0.5 + luminance * 0.5);
     vec4 final_color = vec4(vibrant_color, 1.0);
     final_color.rgb = mix(final_color.rgb, color_overlay.rgb, color_overlay.a);
@@ -108,7 +121,10 @@ class FrostedGlassEffect(Widget):
         fbind("saturation", self.update_effect)
 
         self.glass_effect = RenderContext(
-            use_parent_projection=True, use_parent_modelview=True, fs=macos_shader
+            use_parent_projection=True,
+            use_parent_modelview=True,
+            vs=frosted_vs,
+            fs=macos_shader,
         )
         with self.glass_effect:
             self.bt_1 = BindTexture(index=1)
@@ -164,7 +180,7 @@ class FrostedGlassEffect(Widget):
             return
 
         effect = self.glass_effect
-        effect["position"] = [float(v) for v in self._pos]
+        effect["position"] = [float(v) for v in self.pos]
         effect["resolution"] = [float(v) for v in self.size]
         effect["blur_size"] = float(self.blur_size)
         effect["saturation"] = float(self.saturation)
@@ -187,6 +203,8 @@ class FrostedGlassEffect(Widget):
         self.capture_fbo.draw()
         self.capture_fbo.ask_update()
         self.bt_1.texture = self.capture_fbo.texture
+        self.glass_effect.ask_update()
+        self.canvas.ask_update()
 
     def _update_fbo_effect(self, *args):
         fbo_size = (min(self.width, 250), min(self.height, 250))
@@ -242,7 +260,8 @@ class FrostedGlassEffect(Widget):
         self._last_background_canvas = background.canvas
         self.background_parents_list = self._get_all_parents(self.background)
         self._bind_parent_properties(self.background_parents_list)
-        self.update_effect()
+        self.refresh_effect()
+        Clock.schedule_once(self.refresh_effect, 0.1)
 
     def on_parent(self, _, parent):
         if not parent:

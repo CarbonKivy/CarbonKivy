@@ -1,0 +1,55 @@
+<UI>:
+    HomeScreen:
+        name: "home"
+
+<HomeScreen@CScreen>:
+
+    CBoxLayout:
+        orientation: "vertical"
+        padding: dp(16)
+        spacing: dp(32)
+        adaptive: [True, True]
+        pos_hint: {"center_x": 0.5, "center_y": 0.5}
+
+        CLink:
+            url: "https://github.com/CarbonKivy/CarbonKivy"
+            external: True
+
+            CLinkText:
+                text: "Standalone Link"
+
+            CLinkIcon:
+                icon: "arrow--up-right"
+
+        CLink:
+            url: "https://github.com/CarbonKivy/CarbonKivy"
+            external: True
+            cstate: "visited"
+
+            CLinkText:
+                text: "Standalone Link Visited"
+
+            CLinkIcon:
+                icon: "arrow--up-right"
+
+        CLink:
+            url: "https://github.com/CarbonKivy/CarbonKivy"
+            external: True
+            cstate: "active"
+
+            CLinkText:
+                text: "Standalone Link Active"
+
+            CLinkIcon:
+                icon: "arrow--up-right"
+
+        CLink:
+            url: "https://github.com/CarbonKivy/CarbonKivy"
+            external: True
+            cstate: "disabled"
+
+            CLinkText:
+                text: "Standalone Link Disabled"
+
+            CLinkIcon:
+                icon: "arrow--up-right"

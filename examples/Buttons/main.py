@@ -1,5 +1,9 @@
 from kivy.clock import Clock
 from kivy.core.window import Window
+from kivy.lang import Builder
+
+from carbonkivy.app import CarbonApp
+from carbonkivy.uix.screen import CScreen
 
 
 def set_softinput(*args) -> None:
@@ -7,82 +11,118 @@ def set_softinput(*args) -> None:
     Window.softinput_mode = "below_target"
 
 
-Window.on_restore(Clock.schedule_once(set_softinput, 4))
+Window.on_restore(Clock.schedule_once(set_softinput, 0.1))
 
 appkv = """
 CScreen:
+    bg_color: app.background
 
-    CButtonPrimary:
-        text: "Primary Button"
-        role: "Large Productive"
-        icon: "add--large"
-        pos_hint: {'center_y': 0.9, 'center_x': 0.35}
+    CBoxLayout:
+        orientation: "vertical"
+        adaptive: [True, True]
+        spacing: dp(16)
+        padding: dp(24)
+        pos_hint: {"center_x": 0.5, "center_y": 0.5}
 
-    CButtonPrimary:
-        icon: "add--large"
-        role: "2XL"
-        spacing: 0
-        pos_hint: {'center_y': 0.9, 'center_x': 0.8}
+        CBoxLayout:
+            adaptive: [True, True]
+            spacing: dp(16)
 
-    CButtonSecondary:
-        text: "Secondary Button"
-        role: "Large Productive"
-        icon: "add--large"
-        pos_hint: {'center_y': 0.7, 'center_x': 0.35}
+            CButtonPrimary:
+                text: "Primary Button"
+                role: "Large Productive"
+                icon: "add--large"
 
-    CButtonSecondary:
-        icon: "add--large"
-        role: "2XL"
-        spacing: 0
-        pos_hint: {'center_y': 0.7, 'center_x': 0.8}
+            CButtonPrimary:
+                icon: "add--large"
+                role: "Large Productive"
+                spacing: 0
 
-    CButtonTertiary:
-        text: "Tertiary Button"
-        role: "Large Productive"
-        icon: "add--large"
-        pos_hint: {'center_y': 0.5, 'center_x': 0.35}
+        CBoxLayout:
+            adaptive: [True, True]
+            spacing: dp(16)
 
-    CButtonTertiary:
-        icon: "add--large"
-        role: "2XL"
-        spacing: 0
-        pos_hint: {'center_y': 0.5, 'center_x': 0.8}
+            CButtonSecondary:
+                text: "Secondary Button"
+                role: "Large Productive"
+                icon: "add--large"
 
-    CButtonGhost:
-        text: "Ghost Button"
-        role: "Large Productive"
-        icon: "add--large"
-        pos_hint: {'center_y': 0.3,  'center_x': 0.35}
+            CButtonSecondary:
+                icon: "add--large"
+                role: "Large Productive"
+                spacing: 0
 
-    CButtonGhost:
-        icon: "add--large"
-        role: "2XL"
-        spacing: 0
-        pos_hint: {'center_y': 0.3, 'center_x': 0.8}
+        CBoxLayout:
+            adaptive: [True, True]
+            spacing: dp(16)
 
-    CButtonDanger:
-        text: "Danger Button"
-        role: "Large Productive"
-        icon: "add--large"
-        pos_hint: {'center_y': 0.1,  'center_x': 0.35}
+            CButtonTertiary:
+                text: "Tertiary Button"
+                role: "Large Productive"
+                icon: "add--large"
 
-    CButtonDanger:
-        icon: "add--large"
-        role: "2XL"
-        spacing: 0
-        pos_hint: {'center_y': 0.1, 'center_x': 0.8}
+            CButtonTertiary:
+                icon: "add--large"
+                role: "Large Productive"
+                spacing: 0
+
+        CBoxLayout:
+            adaptive: [True, True]
+            spacing: dp(16)
+
+            CButtonGhost:
+                text: "Ghost Button"
+                role: "Large Productive"
+                icon: "add--large"
+
+            CButtonGhost:
+                icon: "add--large"
+                role: "Large Productive"
+                spacing: 0
+
+        CBoxLayout:
+            adaptive: [True, True]
+            spacing: dp(16)
+
+            CButtonDanger:
+                text: "Danger Button"
+                role: "Large Productive"
+                icon: "add--large"
+
+            CButtonDanger:
+                icon: "add--large"
+                role: "Large Productive"
+                spacing: 0
+
+        CBoxLayout:
+            adaptive: [True, True]
+            spacing: dp(16)
+
+            CButtonCircular:
+                text: "Go Online"
+                icon: "connection-signal"
+                role: "Large Productive"
+                radius: self.height / 2
+                bg_color: app.support_success
+                active_color: app.button_primary_active
+                text_color: app.text_on_color
+
+            CButtonCircular:
+                icon: "settings"
+                role: "Large Productive"
+                spacing: 0
+                radius: self.height / 2
+                bg_color: app.layer_01
+                text_color: app.icon_primary
+                text_color_focus: app.icon_primary
+                text_color_hover: app.icon_primary
 """
-
-from kivy.lang import Builder
-
-from carbonkivy.app import CarbonApp
-from carbonkivy.uix.screen import CScreen
 
 
 class myapp(CarbonApp):
     def __init__(self, *args, **kwargs):
-        super(myapp, self).__init__(*args, **kwargs)
         self.theme = "Gray100"
+        super(myapp, self).__init__(*args, **kwargs)
 
     def build(self, *args) -> CScreen:
         screen = Builder.load_string(appkv)

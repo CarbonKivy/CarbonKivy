@@ -7,5 +7,5 @@ from kivy.uix.screenmanager import Screen
 from carbonkivy.behaviors import BackgroundColorBehaviorRectangular, DeclarativeBehavior
 
 
-class CScreen(BackgroundColorBehaviorRectangular, Screen, DeclarativeBehavior):
+class CScreen(DeclarativeBehavior, BackgroundColorBehaviorRectangular, Screen):
     pass

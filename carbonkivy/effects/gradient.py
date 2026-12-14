@@ -6,7 +6,7 @@ from typing import Any
 
 from kivy.clock import Clock
 from kivy.event import EventDispatcher
-from kivy.graphics import RenderContext
+from kivy.graphics import Rectangle, RenderContext
 from kivy.properties import (
     BooleanProperty,
     ColorProperty,
@@ -14,7 +14,20 @@ from kivy.properties import (
     NumericProperty,
     OptionProperty,
 )
+from kivy.uix.relativelayout import RelativeLayout
 from kivy.utils import get_color_from_hex
+
+GRADIENT_VS = """
+$HEADER$
+varying vec2 v_grad_pos;
+
+void main(void) {
+    frag_color = color * vec4(1.0, 1.0, 1.0, opacity);
+    tex_coord0 = vTexCoords0;
+    v_grad_pos = vPosition.xy;
+    gl_Position = projection_mat * modelview_mat * vec4(vPosition.xy, 0.0, 1.0);
+}
+"""
 
 GRADIENT_FS = """
 $HEADER$
@@ -29,13 +42,10 @@ uniform float u_grad_type;
 uniform vec2 u_linear_bounds;
 uniform float u_radial_radius;
 uniform vec2 u_radial_center;
+varying vec2 v_grad_pos;
 
 void main(void) {
-    vec2 uv = (gl_FragCoord.xy - u_pos) / u_size;
-
-    if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
-        discard;
-    }
+    vec2 uv = clamp((v_grad_pos - u_pos) / max(u_size, vec2(1.0)), 0.0, 1.0);
 
     float wave_offset = sin(u_time + uv.x * u_wave_count) * u_wave_height;
     vec2 animated_uv = vec2(uv.x, uv.y + wave_offset);
@@ -74,27 +84,33 @@ class GradientEffect(EventDispatcher):
     render_fps = NumericProperty(60.0)
 
     def __init__(self, **kwargs):
-        self.canvas = RenderContext(
-            use_parent_projection=True,
-            use_parent_modelview=True,
-            fs=GRADIENT_FS,
-        )
         self.time = 0.0
-
         super().__init__(**kwargs)
 
+        self._gradient_canvas = RenderContext(
+            use_parent_projection=True,
+            use_parent_modelview=True,
+            vs=GRADIENT_VS,
+            fs=GRADIENT_FS,
+        )
+        with self._gradient_canvas:
+            self._gradient_rect = Rectangle(pos=(0, 0), size=self.size)
+
+        self.canvas.before.add(self._gradient_canvas)
         Clock.schedule_once(self._init_gradient, 0)
 
     def _init_gradient(self, dt: float | int) -> None:
-        self.canvas["u_color_top"] = list(self.gradient_color_top)
-        self.canvas["u_color_bottom"] = list(self.gradient_color_bottom)
-        self.canvas["u_grad_type"] = 0.0 if self.gradient_type == "linear" else 1.0
-        self.canvas["u_linear_bounds"] = list(self.gradient_linear_bounds)
-        self.canvas["u_radial_radius"] = float(self.gradient_radial_radius)
-        self.canvas["u_radial_center"] = list(self.gradient_radial_center)
-        self.canvas["u_wave_height"] = float(self.gradient_wave_height)
-        self.canvas["u_wave_count"] = float(self.gradient_wave_count)
-        self.canvas["u_time"] = 0.0
+        self._gradient_canvas["u_color_top"] = list(self.gradient_color_top)
+        self._gradient_canvas["u_color_bottom"] = list(self.gradient_color_bottom)
+        self._gradient_canvas["u_grad_type"] = (
+            0.0 if self.gradient_type == "linear" else 1.0
+        )
+        self._gradient_canvas["u_linear_bounds"] = list(self.gradient_linear_bounds)
+        self._gradient_canvas["u_radial_radius"] = float(self.gradient_radial_radius)
+        self._gradient_canvas["u_radial_center"] = list(self.gradient_radial_center)
+        self._gradient_canvas["u_wave_height"] = float(self.gradient_wave_height)
+        self._gradient_canvas["u_wave_count"] = float(self.gradient_wave_count)
+        self._gradient_canvas["u_time"] = 0.0
 
         self._update_uniforms(None, None)
         self.bind(size=self._update_uniforms, pos=self._update_uniforms)
@@ -102,45 +118,53 @@ class GradientEffect(EventDispatcher):
         Clock.schedule_interval(self._update_time, 1.0 / self.render_fps)
 
     def _update_time(self, dt: float | int) -> None:
-        if self.gradient_animated and hasattr(self, "canvas"):
+        if self.gradient_animated and hasattr(self, "_gradient_canvas"):
             self.time += dt * self.gradient_speed
-            self.canvas["u_time"] = float(self.time)
-            self.canvas.ask_update()
+            self._gradient_canvas["u_time"] = float(self.time)
+            self._gradient_canvas.ask_update()
 
     def on_gradient_wave_height(self, instance: object, value: Any) -> None:
-        if hasattr(self, "canvas"):
-            self.canvas["u_wave_height"] = float(value)
+        if hasattr(self, "_gradient_canvas"):
+            self._gradient_canvas["u_wave_height"] = float(value)
 
     def on_gradient_wave_count(self, instance: object, value: Any) -> None:
-        if hasattr(self, "canvas"):
-            self.canvas["u_wave_count"] = float(value)
+        if hasattr(self, "_gradient_canvas"):
+            self._gradient_canvas["u_wave_count"] = float(value)
 
     def on_gradient_color_top(self, instance: object, value: Any) -> None:
-        self.canvas["u_color_top"] = list(value)
+        if hasattr(self, "_gradient_canvas"):
+            self._gradient_canvas["u_color_top"] = list(value)
 
     def on_gradient_color_bottom(self, instance: object, value: Any) -> None:
-        self.canvas["u_color_bottom"] = list(value)
+        if hasattr(self, "_gradient_canvas"):
+            self._gradient_canvas["u_color_bottom"] = list(value)
 
     def on_gradient_type(self, instance: object, value: Any) -> None:
-        self.canvas["u_grad_type"] = 0.0 if value == "linear" else 1.0
+        if hasattr(self, "_gradient_canvas"):
+            self._gradient_canvas["u_grad_type"] = 0.0 if value == "linear" else 1.0
 
     def on_gradient_linear_bounds(self, instance: object, value: Any) -> None:
-        self.canvas["u_linear_bounds"] = list(value)
+        if hasattr(self, "_gradient_canvas"):
+            self._gradient_canvas["u_linear_bounds"] = list(value)
 
     def on_gradient_radial_radius(self, instance: object, value: Any) -> None:
-        self.canvas["u_radial_radius"] = float(value)
+        if hasattr(self, "_gradient_canvas"):
+            self._gradient_canvas["u_radial_radius"] = float(value)
 
     def on_gradient_radial_center(self, instance: object, value: Any) -> None:
-        self.canvas["u_radial_center"] = list(value)
+        if hasattr(self, "_gradient_canvas"):
+            self._gradient_canvas["u_radial_center"] = list(value)
 
     def _update_uniforms(self, instance: object, value: Any) -> None:
         if (
             not hasattr(self, "size")
             or not hasattr(self, "pos")
-            or not hasattr(self, "to_window")
+            or not hasattr(self, "_gradient_canvas")
         ):
             return
 
-        win_x, win_y = self.to_window(*self.pos)
-        self.canvas["u_size"] = [float(v) for v in self.size]
-        self.canvas["u_pos"] = [float(win_x), float(win_y)]
+        rect_pos = (0.0, 0.0) if isinstance(self, RelativeLayout) else tuple(self.pos)
+        self._gradient_rect.pos = rect_pos
+        self._gradient_rect.size = self.size
+        self._gradient_canvas["u_size"] = [float(v) for v in self.size]
+        self._gradient_canvas["u_pos"] = [float(v) for v in rect_pos]

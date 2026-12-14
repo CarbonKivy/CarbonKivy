@@ -1,14 +1,15 @@
 <HomeScreen>:
 
     CBoxLayout:
-        adaptive: [True, True]
-        padding: dp(16)
-        spacing: dp(8)
         orientation: "vertical"
+        adaptive: [True, True]
+        padding: dp(24)
+        spacing: dp(12)
+        bg_color: app.layer_01
         pos_hint: {"center_y": 0.5, "center_x": 0.5}
 
         CLabel:
-            text: "Group label"
+            text: "Notification Preferences"
             style: "label_01"
             color: app.text_secondary
 
@@ -17,30 +18,27 @@
             spacing: dp(8)
 
             CCheckbox:
-                line_width: dp(0.75)
+                id: email_chk
+                active: True
+                on_active: print("Email alerts:", self.active)
 
-            CLabel:
-                size_hint: None, None
-                size: self.texture_size
-                text_size: None, self.texture_size[1]
-                text: "Checkbox label"
+            CLabelNeutral:
+                text: "Email alerts"
                 pos_hint: {"center_y": 0.5}
-        
+
         CBoxLayout:
             adaptive: [True, True]
             spacing: dp(8)
 
             CCheckbox:
-                line_width: dp(0.75)
+                id: push_chk
+                on_active: print("Push notifications:", self.active)
 
-            CLabel:
-                size_hint: None, None
-                size: self.texture_size
-                text_size: None, self.texture_size[1]
-                text: "Checkbox label"
+            CLabelNeutral:
+                text: "Push notifications"
                 pos_hint: {"center_y": 0.5}
 
         CLabel:
-            text: "Helper text goes here"
-            style: "label_01"
-            color: app.text_secondary
+            text: f"Enabled: {int(email_chk.active) + int(push_chk.active)} of 2"
+            style: "helper_text_01"
+            color: app.text_helper

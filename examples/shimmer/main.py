@@ -1,51 +1,47 @@
+from kivy.lang import Builder
+from kivy.uix.image import AsyncImage
+
 from carbonkivy.app import CarbonApp
 from carbonkivy.effects import ShimmerEffect
-from kivy.uix.boxlayout import BoxLayout
-from kivy.lang import Builder
-from kivy.uix.label import Label
-from kivy.uix.image import AsyncImage
-from kivy.clock import Clock
-from kivy.properties import BooleanProperty, NumericProperty, ColorProperty
-from kivy.graphics import RenderContext
-from kivy.core.window import Window
+from carbonkivy.uix.screen import CScreen
 
-class ShimmerLabel(ShimmerEffect, Label):
-    pass
 
 class ShimmerImage(ShimmerEffect, AsyncImage):
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-
-    def on_load(self):
+    def on_load(self, *args) -> None:
         self.shimmering = False
 
-Builder.load_string('''
-<MainScreen>:
-    orientation: 'vertical'
-    padding: 50
-    spacing: 20
-    canvas.before:
-        Color:
-            rgba: 1, 1, 1, 1
-        Rectangle:
-            pos: self.pos
-            size: self.size
 
-    ShimmerImage:
-        source: ""
-        shimmering: True
-        size_hint: None, None
-        size: dp(576), dp(576)
-        fit_mode: "contain"
-        pos_hint: {'center_x': .5}
-''')
+KV = """
+CScreen:
+    CBoxLayout:
+        orientation: "vertical"
+        adaptive: [True, True]
+        padding: dp(32)
+        spacing: dp(16)
+        pos_hint: {"center_x": 0.5, "center_y": 0.5}
 
-class MainScreen(BoxLayout):
-    pass
+        ShimmerImage:
+            id: hero_img
+            source: ""
+            shimmering: True
+            shimmer_base_color: app.skeleton_background
+            shimmer_shine_color: app.skeleton_element
+            size_hint: None, None
+            size: dp(320), dp(200)
+            pos_hint: {"center_x": 0.5}
 
-class TestApp(CarbonApp):
-    def build(self):
-        return MainScreen()
+        CButtonPrimary:
+            text: "Toggle Shimmer"
+            pos_hint: {"center_x": 0.5}
+            on_press:
+                hero_img.shimmering = not hero_img.shimmering
+"""
 
-if __name__ == '__main__':
-    TestApp().run()
+
+class MyApp(CarbonApp):
+    def build(self) -> CScreen:
+        return Builder.load_string(KV)
+
+
+if __name__ == "__main__":
+    MyApp().run()

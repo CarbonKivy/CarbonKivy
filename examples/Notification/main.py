@@ -1,3 +1,5 @@
+import os
+
 from kivy.clock import Clock
 from kivy.core.window import Window
 
@@ -24,7 +26,7 @@ class myapp(CarbonApp):
         super(myapp, self).__init__(*args, **kwargs)
 
     def build(self) -> CScreen:
-        screen = Builder.load_file("main.kv")
+        screen = Builder.load_file(os.path.join(os.path.dirname(__file__), "main.kv"))
         return screen
 
     def notify_error(self, variant: str = "Inline", *args) -> None:
@@ -71,8 +73,10 @@ class myapp(CarbonApp):
                 title="Server instance updated",
                 subtitle="The server instance location has been updated.",
                 status="Info",
-                # time_caption_enabled=True,
-                action_button=CButtonPrimary(text="View Server"),
+                action_button=CButtonPrimary(
+                    text="View Server",
+                    on_press=lambda *_: print("View Server pressed"),
+                ),
             ).open()
         )
 

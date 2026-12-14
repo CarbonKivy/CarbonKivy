@@ -12,9 +12,9 @@ from carbonkivy.behaviors import (
 
 
 class CRelativeLayout(
+    DeclarativeBehavior,
     AdaptiveBehavior,
     BackgroundColorBehaviorRectangular,
     RelativeLayout,
-    DeclarativeBehavior,
 ):
     pass

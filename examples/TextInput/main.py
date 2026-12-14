@@ -1,5 +1,9 @@
 from kivy.clock import Clock
 from kivy.core.window import Window
+from kivy.lang import Builder
+
+from carbonkivy.app import CarbonApp
+from carbonkivy.uix.screen import CScreen
 
 
 def set_softinput(*args) -> None:
@@ -11,39 +15,48 @@ Window.on_restore(Clock.schedule_once(set_softinput, 0.1))
 
 appkv = """
 CScreen:
-
-    CTextInputLayout:
-        pos_hint: {"center_x": 0.5, "center_y": 0.5}
+    CBoxLayout:
+        orientation: "vertical"
+        adaptive: [False, True]
         size_hint_x: None
-        width: dp(300)
+        width: dp(320)
+        spacing: dp(56)
+        pos_hint: {"center_x": 0.5, "center_y": 0.5}
 
-        CTextInput:
-            hint_text: "Placeholder text"
+        CTextInputLayout:
+            CTextInputLabel:
+                text: "Password"
+            CTextInput:
+                id: pwd
+                hint_text: "Enter password"
+                password: True
+                multiline: False
+            CTextInputHelperText:
+                text: "Click the eye icon to toggle visibility"
+            CTextInputTrailingIconButton:
+                icon: "view" if pwd.password else "view--off"
+                spacing: 0
+                on_press:
+                    pwd.password = not pwd.password
 
-        CTextInputLabel:
-            text: "Label text"
-
-        CTextInputHelperText:
-            text: "Helper text"
-
-        CTextInputTrailingIconButton:
-            icon: "error"
+        CTextInputLayoutCircular:
+            radius: self.height / 2
+            CTextInputLabel:
+                text: "Quick Search"
+            CTextInput:
+                hint_text: "Search items..."
+                baseline_color: app.transparent
+                multiline: False
+            CTextInputTrailingIconButton:
+                icon: "search"
+                spacing: 0
 """
 
-from kivy.lang import Builder
 
-from carbonkivy.app import CarbonApp
-from carbonkivy.uix.screen import CScreen
-
-
-class myapp(CarbonApp):
-    def __init__(self, *args, **kwargs):
-        super(myapp, self).__init__(*args, **kwargs)
-
+class MyApp(CarbonApp):
     def build(self) -> CScreen:
-        screen = Builder.load_string(appkv)
-        return screen
+        return Builder.load_string(appkv)
 
 
 if __name__ == "__main__":
-    myapp().run()
+    MyApp().run()

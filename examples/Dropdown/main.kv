@@ -1,18 +1,32 @@
-<HomeScreen>:
-
-    CButtonPrimary:
-        id: filter_btn
-        text: "filters"
-        icon: "list--dropdown"
-        pos_hint: {"center_x": 0.8, "center_y": 0.5}
-        on_press:
-            root.filter_dropdown.visibility = True
-
-<CustomDropdown>:
-    padding: dp(16)
-    spacing: dp(16)
-    width: dp(256)
-    margin: dp(2)
+<RoleOption>:
+    adaptive: [False, True]
+    padding: [dp(16), dp(12)]
+    bg_color: app.layer_selected_01 if self.selected else app.transparent
+    on_press: self.selected = True
 
     CLabel:
-        text: "Your Content and widgets here!!"
+        text: root.text
+        pos_hint: {"center_y": 0.5}
+
+<RoleDropdown>:
+    width: dp(220)
+    padding: dp(4)
+    shadow_color: [0, 0, 0, 0.2]
+    shadow_blur_radius: dp(8)
+
+    RoleOption:
+        text: "Admin"
+        default: True
+    RoleOption:
+        text: "Editor"
+    RoleOption:
+        text: "Viewer"
+
+<HomeScreen>:
+    CButtonPrimary:
+        id: filter_btn
+        text: f"Role: {root.role_dropdown.role if root.role_dropdown else 'Admin'}"
+        icon: "list--dropdown"
+        pos_hint: {"center_x": 0.5, "center_y": 0.5}
+        on_press:
+            root.role_dropdown.visibility = True

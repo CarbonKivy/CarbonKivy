@@ -2,7 +2,7 @@ from __future__ import annotations
 
 __all__ = ("CGridLayout",)
 
-from kivy.clock import mainthread
+from kivy.clock import Clock, mainthread
 from kivy.core.window import Window
 from kivy.metrics import dp
 from kivy.properties import BooleanProperty, NumericProperty, OptionProperty
@@ -16,9 +16,9 @@ from carbonkivy.behaviors import (
 
 
 class CGridLayout(
+    DeclarativeBehavior,
     AdaptiveBehavior,
     BackgroundColorBehaviorRectangular,
-    DeclarativeBehavior,
     GridLayout,
 ):
 
@@ -62,31 +62,102 @@ class CGridLayout(
     Width of a single element.
     """
 
-    def __init__(self, **kwargs) -> None:
-        super(CGridLayout, self).__init__(**kwargs)
+    def __init__(self, *args, **kwargs) -> None:
+        self._adjust_trigger = Clock.create_trigger(self._adjust_responsive, 0)
+        super(CGridLayout, self).__init__(*args, **kwargs)
+
+    def _schedule_adjust(self, *args) -> None:
+        if self.responsive:
+            self._adjust_trigger()
+
+    def _on_window_state(self, *args) -> None:
+        if self.responsive:
+            self._adjust_trigger()
+            Clock.schedule_once(self._adjust_responsive, 0.12)
+
+    def _adjust_responsive(self, *args) -> None:
+        if not self.responsive:
+            return
+        if self.responsive_attr in ("cols", "both"):
+            self.adjust_cols()
+        if self.responsive_attr in ("rows", "both"):
+            self.adjust_rows()
 
     def on_responsive(self, *args) -> None:
+        Window.unbind(
+            on_resize=self._schedule_adjust,
+            size=self._schedule_adjust,
+            on_maximize=self._on_window_state,
+            on_restore=self._on_window_state,
+        )
+        self.unbind(
+            width=self._schedule_adjust,
+            height=self._schedule_adjust,
+            parent=self._schedule_adjust,
+        )
         if self.responsive:
-            if self.responsive_attr == ("cols" or "both"):
-                Window.bind(on_resize=self.adjust_cols)
-            if self.responsive_attr == ("rows" or "both"):
-                Window.bind(on_resize=self.adjust_rows)
-        else:
-            Window.bind(on_resize=self.adjust_cols)
-            Window.bind(on_resize=self.adjust_rows)
+            Window.bind(
+                on_resize=self._schedule_adjust,
+                size=self._schedule_adjust,
+                on_maximize=self._on_window_state,
+                on_restore=self._on_window_state,
+            )
+            self.bind(
+                width=self._schedule_adjust,
+                height=self._schedule_adjust,
+                parent=self._schedule_adjust,
+            )
+            self._adjust_trigger()
+
+    def on_min_cols(self, *args) -> None:
+        self._schedule_adjust()
+
+    def on_max_cols(self, *args) -> None:
+        self._schedule_adjust()
+
+    def on_scale_width(self, *args) -> None:
+        self._schedule_adjust()
+
+    def on_min_rows(self, *args) -> None:
+        self._schedule_adjust()
+
+    def on_max_rows(self, *args) -> None:
+        self._schedule_adjust()
+
+    def on_scale_height(self, *args) -> None:
+        self._schedule_adjust()
+
+    def on_responsive_attr(self, *args) -> None:
+        self._schedule_adjust()
 
     @mainthread
     def adjust_cols(self, *args) -> None:
         width = self.size[0]
-        for x in range(self.min_cols, -~self.max_cols):
-            if (self.scale_width * x) < width < (self.scale_width * (-~x)):
-                self.cols = x
-                break
+        if width <= 0 and self.parent is not None:
+            width = self.parent.width
+        if width <= 0:
+            return
+        cols = int(width // max(self.scale_width, 1))
+        new_cols = max(self.min_cols, min(self.max_cols, cols))
+        if self.cols != new_cols:
+            self.cols = new_cols
+            self._trigger_layout()
+            self.do_layout()
+            if hasattr(self.parent, "update_from_scroll"):
+                self.parent.update_from_scroll()
 
     @mainthread
     def adjust_rows(self, *args) -> None:
         height = self.size[1]
-        for x in range(self.min_rows, -~self.max_rows):
-            if (self.scale_height * x) < height < (self.scale_height * (-~x)):
-                self.rows = x
-                break
+        if height <= 0 and self.parent is not None:
+            height = self.parent.height
+        if height <= 0:
+            return
+        rows = int(height // max(self.scale_height, 1))
+        new_rows = max(self.min_rows, min(self.max_rows, rows))
+        if self.rows != new_rows:
+            self.rows = new_rows
+            self._trigger_layout()
+            self.do_layout()
+            if hasattr(self.parent, "update_from_scroll"):
+                self.parent.update_from_scroll()

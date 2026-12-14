@@ -12,9 +12,9 @@ from carbonkivy.behaviors import (
 
 
 class CBoxLayout(
+    DeclarativeBehavior,
     AdaptiveBehavior,
     BackgroundColorBehaviorRectangular,
     BoxLayout,
-    DeclarativeBehavior,
 ):
     pass

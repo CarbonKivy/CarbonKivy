@@ -1,5 +1,9 @@
 from kivy.clock import Clock
 from kivy.core.window import Window
+from kivy.lang import Builder
+
+from carbonkivy.app import CarbonApp
+from carbonkivy.uix.screen import CScreen
 
 
 def set_softinput(*args) -> None:
@@ -14,15 +18,15 @@ CScreen:
 
     CBoxLayout:
         orientation: "vertical"
-        padding: dp(16)
-        spacing: dp(128)
+        padding: dp(24)
+        spacing: dp(24)
         adaptive: [True, True]
+        bg_color: app.layer_01
         pos_hint: {"center_x": 0.5, "center_y": 0.5}
 
         CLink:
             url: "https://github.com/CarbonKivy/CarbonKivy"
             external: True
-            pos_hint: {"center_y": 0.6}
 
             CLinkText:
                 text: "Standalone Link"
@@ -34,7 +38,6 @@ CScreen:
             url: "https://github.com/CarbonKivy/CarbonKivy"
             external: True
             cstate: "visited"
-            pos_hint: {"center_y": 0.6}
 
             CLinkText:
                 text: "Standalone Link Visited"
@@ -46,7 +49,6 @@ CScreen:
             url: "https://github.com/CarbonKivy/CarbonKivy"
             external: True
             cstate: "active"
-            pos_hint: {"center_y": 0.6}
 
             CLinkText:
                 text: "Standalone Link Active"
@@ -58,7 +60,6 @@ CScreen:
             url: "https://github.com/CarbonKivy/CarbonKivy"
             external: True
             cstate: "disabled"
-            pos_hint: {"center_y": 0.6}
 
             CLinkText:
                 text: "Standalone Link Disabled"
@@ -66,12 +67,14 @@ CScreen:
             CLinkIcon:
                 icon: "arrow--up-right"
 
+        CLink:
+            url: "https://github.com/CarbonKivy/CarbonKivy"
+            external: True
+            role: "Medium"
+
+            CLinkIcon:
+                icon: "logo--github"
 """
-
-from kivy.lang import Builder
-
-from carbonkivy.app import CarbonApp
-from carbonkivy.uix.screen import CScreen
 
 
 class myapp(CarbonApp):

@@ -1,5 +1,9 @@
 from kivy.clock import Clock
 from kivy.core.window import Window
+from kivy.lang import Builder
+
+from carbonkivy.app import CarbonApp
+from carbonkivy.uix.screen import CScreen
 
 
 def set_softinput(*args) -> None:
@@ -10,51 +14,65 @@ def set_softinput(*args) -> None:
 Window.on_restore(Clock.schedule_once(set_softinput, 0.1))
 
 appkv = """
-CScreen:
+<MetricCard@CBoxLayout>:
+    orientation: "vertical"
+    size_hint: 1, None
+    height: dp(160)
+    padding: dp(20)
+    spacing: dp(8)
+    bg_color: app.layer_01
+    title: ""
+    value: ""
+    subtitle: ""
 
-    StackLayout:
-        size_hint: 1, 1
-        padding: dp(16)
+    CLabel:
+        text: root.title
+        style: "label_01"
+        color: app.text_secondary
+
+    CLabel:
+        text: root.value
+        style: "heading_05"
+
+    CLabel:
+        text: root.subtitle
+        style: "helper_text_01"
+        color: app.support_success
+
+CScreen:
+    CScrollView:
+        do_scroll_x: False
 
         CGridLayout:
             responsive: True
-            min_cols: 2
-            cols: 2 # default number of columns on start
+            min_cols: 1
+            cols: 2
             max_cols: 4
-            scale_width: dp(200)
+            scale_width: dp(240)
             adaptive: [False, True]
-            spacing: dp(8)
+            padding: dp(24)
+            spacing: dp(16)
 
-            CBoxLayout:
-                orientation: 'vertical'
-                size_hint: 1, None
-                height: dp(200)
-                bg_color: app.interactive
+            MetricCard:
+                title: "ACTIVE USERS"
+                value: "12,480"
+                subtitle: "+8.4% vs last week"
 
-            CBoxLayout:
-                orientation: 'vertical'
-                size_hint: 1, None
-                height: dp(200)
-                bg_color: app.interactive
+            MetricCard:
+                title: "API LATENCY"
+                value: "18 ms"
+                subtitle: "99.98% uptime"
 
-            CBoxLayout:
-                orientation: 'vertical'
-                size_hint: 1, None
-                height: dp(200)
-                bg_color: app.interactive
+            MetricCard:
+                title: "DEPLOYMENTS"
+                value: "142"
+                subtitle: "All regions healthy"
 
-            CBoxLayout:
-                orientation: 'vertical'
-                size_hint: 1, None
-                height: dp(200)
-                bg_color: app.interactive
-
+            MetricCard:
+                title: "CONVERSION"
+                value: "4.6%"
+                subtitle: "+0.7% this month"
 """
-
-from kivy.lang import Builder
-
-from carbonkivy.app import CarbonApp
-from carbonkivy.uix.screen import CScreen
 
 
 class myapp(CarbonApp):
