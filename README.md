@@ -49,9 +49,78 @@ If you encounter any issues or have questions, feel free to reach out to the com
 </p>
 
 - Comprehensive Carbon Design components tailored for Kivy.
-- Modern and accessible UI elements.
-- Customizable widgets for seamless integration.
-- Consistent and adaptive design system.
+- Dynamic `White`, `Gray10`, `Gray90`, and `Gray100` Carbon themes with surface layering.
+- 46 runnable documentation examples plus an interactive sequential gallery launcher.
+- GPU shader effects (`FrostedGlassEffect`, `GradientEffect`, `ShimmerEffect`) and responsive grids.
+
+### Examples Gallery
+
+Browse, filter, search, and run all 46 examples sequentially from [`examples/Examples Gallery/main.py`](examples/Examples%20Gallery/main.py):
+
+```bash
+python "examples/Examples Gallery/main.py"
+```
+
+<p align="center">
+  <a href="examples/Examples%20Gallery/main.py">
+    <img src="assets/examples/examples_gallery.png" width="840" alt="CarbonKivy Examples Gallery" />
+  </a>
+</p>
+
+### Selected Examples
+
+Explore all 46 examples inside [`examples/`](examples) (or launch `Examples Gallery` above):
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="examples/Tabs/main.py">
+        <img src="https://raw.githubusercontent.com/CarbonKivy/CarbonKivy-docs/master/docs/source/_static/images/tab/tabs.png" alt="Tabs" /><br/>
+        <b>Tabs</b>
+      </a><br/>
+      <sub>Scrollable CTabHeader switching CTabManager views</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="examples/FrostedGlass/main.py">
+        <img src="https://raw.githubusercontent.com/CarbonKivy/CarbonKivy-docs/master/docs/source/_static/images/effects/frosted_glass.png" alt="Frosted Glass" /><br/>
+        <b>Frosted Glass</b>
+      </a><br/>
+      <sub>Real-time FBO golden-angle spiral blur glassmorphism</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="examples/GradientEffect/main.py">
+        <img src="assets/examples/gradienteffect.png" alt="Gradient Effect" /><br/>
+        <b>Gradient</b>
+      </a><br/>
+      <sub>Animated GLSL linear wave and radial Carbon gradients</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="examples/Floating%20Pill/main.py">
+        <img src="https://raw.githubusercontent.com/CarbonKivy/CarbonKivy-docs/master/docs/source/_static/gif/patterns/navigation_pill.gif" width="220" alt="Floating Pill" /><br/>
+        <b>Floating Pill</b>
+      </a><br/>
+      <sub>Elevated rounded FloatingToolbar switching screens</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="examples/Toggle/main.py">
+        <img src="https://raw.githubusercontent.com/CarbonKivy/CarbonKivy-docs/master/docs/source/_static/images/toggle/toggle-overview.png" alt="Toggle" /><br/>
+        <b>Toggle</b>
+      </a><br/>
+      <sub>Large and Small CToggle controls with live theme switch</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="examples/Buttons/main.py">
+        <img src="https://raw.githubusercontent.com/CarbonKivy/CarbonKivy-docs/master/docs/source/_static/images/button/carbondesignbuttons.png" alt="Buttons" /><br/>
+        <b>Buttons</b>
+      </a><br/>
+      <sub>Primary, Secondary, Tertiary, Ghost &amp; Danger variants</sub>
+    </td>
+  </tr>
+</table>
+
+> See [`examples/`](examples) for all 46 examples, including `DeclarativeBehavior`, `Pill Search Bar`, `Filter Toolbar`, `Tabbed Modal`, `Responsive Grid`, `UI Shell Header`, and `kaki`-powered [`HotReloading`](examples/HotReloading/main.py).
 
 ### Demo application **[Carbonify](https://github.com/CarbonKivy/Carbonify)**
 
@@ -80,6 +149,8 @@ If you encounter any issues or have questions, feel free to reach out to the com
 - **Python**>=3.11
 
 - kivy>=2.3.0,<3.0.0
+
+- pygments
 
 ## Build Instructions
 
