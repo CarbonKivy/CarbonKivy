@@ -77,9 +77,9 @@ If you encounter any issues or have questions, feel free to reach out to the com
     ```
 
 ## Requirements
-- **Python**>=3.10
+- **Python**>=3.11
 
-- kivy>=2.0.0 `(recommended kivy>=2.3.0)`
+- kivy>=2.3.0,<3.0.0
 
 ## Build Instructions
 
