@@ -9,6 +9,11 @@ from .datepicker import (
     CDatePickerCalendar,
     CDatePickerDayButton,
     CDatePickerHeader,
+    CDatePickerHeaderButton,
+    CDatePickerMonthView,
+    CDatePickerNavButton,
+    CDatePickerOptionButton,
+    CDatePickerYearView,
 )
 
 filename = os.path.join(UIX, "datepicker", "datepicker.kv")

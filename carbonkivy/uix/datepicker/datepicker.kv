@@ -4,189 +4,306 @@
     id: cdatepicker
     orientation: "vertical"
     bg_color: app.layer_01
-    size_hint_x: None if DEVICE_TYPE == "desktop" else 1
-    width: dp(352)
-    adaptive: [False, True]
-    padding: dp(8)
-    selected_date: cdatepickercalendar.selected_date
+    size_hint: (None if DEVICE_TYPE == "desktop" else 1), None
+    width: dp(320)
+    height: dp(373)
+    adaptive: [False, False]
+    padding: [dp(8), dp(8), dp(8), dp(4)]
+    spacing: dp(4)
+    shadow_color: [0, 0, 0, 0.18]
+    shadow_offset: [0, dp(-2)]
+    shadow_blur_radius: dp(12)
+    canvas.after:
+        Color:
+            rgba: app.border_subtle_01
+        Line:
+            width: dp(1)
+            rectangle: (self.x + dp(0.5), self.y + dp(0.5), self.width - dp(1), self.height - dp(1))
 
     CDatePickerHeader:
         id: cdatepickerheader
-        size_hint_x: 1
-        adaptive: [False, True]
+        picker: root
+        size_hint: 1, None
+        height: dp(44)
         orientation: "horizontal"
 
-    CGridLayout:
+    CAnchorLayout:
+        id: view_container
         size_hint: 1, None
-        adaptive: [False, True]
-        rows: 1
-        cols: 7
+        height: dp(268)
+        anchor_x: "center"
+        anchor_y: "center"
 
-        AnchorLayout:
-            anchor_x: "center"
+        CBoxLayout:
+            id: days_view
+            orientation: "vertical"
+            size_hint: 1, None
+            height: dp(268)
 
-            CLabel:
-                text: "S"
-                size_hint: None, None
-                size: self.texture_size
-                text_size: None, self.texture_size[1]
-                font_size: sp(16)
+            CGridLayout:
+                size_hint: 1, None
+                height: dp(28)
+                rows: 1
+                cols: 7
 
-        AnchorLayout:
-            anchor_x: "center"
+                CLabel:
+                    text: "Su"
+                    halign: "center"
+                    valign: "center"
+                    text_size: self.size
+                    size_hint: 1, 1
+                    font_size: sp(12)
+                    weight_style: "SemiBold"
+                    color: app.text_secondary
 
-            CLabel:
-                text: "M"
-                size_hint: None, None
-                size: self.texture_size
-                text_size: None, self.texture_size[1]
-                font_size: sp(16)
+                CLabel:
+                    text: "Mo"
+                    halign: "center"
+                    valign: "center"
+                    text_size: self.size
+                    size_hint: 1, 1
+                    font_size: sp(12)
+                    weight_style: "SemiBold"
+                    color: app.text_secondary
 
-        AnchorLayout:
-            anchor_x: "center"
+                CLabel:
+                    text: "Tu"
+                    halign: "center"
+                    valign: "center"
+                    text_size: self.size
+                    size_hint: 1, 1
+                    font_size: sp(12)
+                    weight_style: "SemiBold"
+                    color: app.text_secondary
 
-            CLabel:
-                text: "T"
-                size_hint: None, None
-                size: self.texture_size
-                text_size: None, self.texture_size[1]
-                font_size: sp(16)
+                CLabel:
+                    text: "We"
+                    halign: "center"
+                    valign: "center"
+                    text_size: self.size
+                    size_hint: 1, 1
+                    font_size: sp(12)
+                    weight_style: "SemiBold"
+                    color: app.text_secondary
 
-        AnchorLayout:
-            anchor_x: "center"
+                CLabel:
+                    text: "Th"
+                    halign: "center"
+                    valign: "center"
+                    text_size: self.size
+                    size_hint: 1, 1
+                    font_size: sp(12)
+                    weight_style: "SemiBold"
+                    color: app.text_secondary
 
-            CLabel:
-                text: "W"
-                size_hint: None, None
-                size: self.texture_size
-                text_size: None, self.texture_size[1]
-                font_size: sp(16)
+                CLabel:
+                    text: "Fr"
+                    halign: "center"
+                    valign: "center"
+                    text_size: self.size
+                    size_hint: 1, 1
+                    font_size: sp(12)
+                    weight_style: "SemiBold"
+                    color: app.text_secondary
 
-        AnchorLayout:
-            anchor_x: "center"
+                CLabel:
+                    text: "Sa"
+                    halign: "center"
+                    valign: "center"
+                    text_size: self.size
+                    size_hint: 1, 1
+                    font_size: sp(12)
+                    weight_style: "SemiBold"
+                    color: app.text_secondary
 
-            CLabel:
-                text: "Th"
-                size_hint: None, None
-                size: self.texture_size
-                text_size: None, self.texture_size[1]
-                font_size: sp(16)
+            CDatePickerCalendar:
+                id: cdatepickercalendar
+                picker: root
+                size_hint: 1, None
+                height: dp(40) * 6
+                cols: 7
+                rows: 6
 
-        AnchorLayout:
-            anchor_x: "center"
-
-            CLabel:
-                text: "F"
-                size_hint: None, None
-                size: self.texture_size
-                text_size: None, self.texture_size[1]
-                font_size: sp(16)
-
-        AnchorLayout:
-            anchor_x: "center"
-
-            CLabel:
-                text: "S"
-                size_hint: None, None
-                size: self.texture_size
-                text_size: None, self.texture_size[1]
-                font_size: sp(16)
-
-    CDatePickerCalendar:
-        id: cdatepickercalendar
+    CDivider:
         size_hint: 1, None
-        adaptive: [False, True]
-        height: dp(48) * 6
-        cols: 7
-        rows: 6
+        height: dp(1)
+        color: app.border_subtle_01
+
+    CBoxLayout:
+        size_hint: 1, None
+        height: dp(36)
+        padding: [dp(8), 0, 0, 0]
+        spacing: dp(8)
+
+        CLabel:
+            text: root.selected_date_label
+            size_hint: 1, 1
+            valign: "center"
+            text_size: self.width, None
+            font_size: sp(12)
+            color: app.text_primary if root.selected_date else app.text_secondary
+
+        CButtonGhost:
+            id: today_btn
+            text: "Today"
+            role: "Small"
+            dynamic_width: False
+            text_halign: "center"
+            width: dp(68)
+            padding: [0, 0, 0, 0]
+            pos_hint: {"center_y": 0.5}
+            disabled: not root.can_select_today
+            text_color_disabled: app.text_disabled
+            hover_color: app.layer_hover_01
+            active_color: app.layer_active_01
+            on_press: root.go_to_today()
 
 
-<CDatePickerDayButton>:
-    canvas.after:
-        Color:
-            rgba: root._text_color if ((self.hover or self.focus or self.selected) and self.is_today) else (app.interactive if self.is_today else [1, 1, 1, 0])
-        Rectangle:
-            pos: [self.center_x - dp(2), self.y + dp(8)]
-            size: dp(4), dp(4)
-    size_hint: 1, None
-    size: [dp(48), dp(48)]
-    text_halign: "center"
-    bg_color: app.button_primary if self.selected else app.transparent
-    bg_color_focus: app.button_primary
-    active_color: app.button_primary_active
-    hover_color: app.button_primary_hover
-    line_color_focus: app.focus
+<CDatePickerNavButton>:
+    size_hint: None, None
+    size: dp(40), dp(40)
+    pos_hint: {"center_y": 0.5}
+    text_color: app.icon_disabled if self.disabled else app.icon_primary
+    text_color_hover: app.icon_disabled if self.disabled else app.icon_primary
+    text_color_focus: app.icon_disabled if self.disabled else app.icon_primary
+    text_color_disabled: app.icon_disabled
+    icon_color: app.icon_disabled if self.disabled else app.icon_primary
+    hover_color: app.layer_hover_01
+    active_color: app.layer_active_01
     bg_color_disabled: app.transparent
-    text_color: 
-        { \
-        False: app.text_primary if self.is_current_month else app.text_disabled, \
-        True: app.text_on_color, \
-        }[self.selected]
-    text_color_focus: app.text_on_color
-    text_color_hover: app.text_on_color
+
+
+<CDatePickerHeaderButton>:
+    orientation: "horizontal"
+    size_hint: None, None
+    width: self.minimum_width
+    height: dp(36)
+    padding: [dp(10), 0, dp(6), 0]
+    spacing: dp(4)
+    pos_hint: {"center_y": 0.5}
+    bg_color: app.layer_selected_01 if self.active else app.transparent
+    hover_color: app.layer_hover_01
+    active_color: app.layer_active_01
+
+    CLabelNeutral:
+        id: header_btn_label
+        text: root.text
+        pos_hint: {"center_y": 0.5}
+        font_size: sp(14)
+        weight_style: "SemiBold"
+        color: app.text_primary
+
+    CIcon:
+        icon: root.icon_name
+        size_hint: None, 1
+        width: dp(16)
+        valign: "center"
+        halign: "center"
+        font_size: sp(14)
+        _color: app.icon_primary
 
 
 <CDatePickerHeader>:
+    spacing: dp(4)
 
-    UIShellButton:
+    CDatePickerNavButton:
+        id: prev_btn
         icon: "chevron--left"
-        on_press: root.parent.month_prev()
+        on_press:
+            if root.picker: root.picker.nav_prev()
 
     CAnchorLayout:
         size_hint: 1, 1
         anchor_x: "center"
         anchor_y: "center"
 
-        BoxLayout:
+        CBoxLayout:
             id: header_info
             size_hint: None, None
-            height: self.minimum_height
-            width: month_label.width + year_label.width
-            spacing: dp(8)
+            height: dp(36)
+            width: self.minimum_width
+            spacing: dp(4)
 
-            CLabel:
-                id: month_label
-                text: root.parent.month_name
-                size_hint: None, None
-                size: self.texture_size
-                text_size: None, self.texture_size[1]
-                pos_hint: {"center_x": 0.5, "center_y": 0.5}
-                weight_style: "SemiBold"
+            CDatePickerHeaderButton:
+                id: month_btn
+                text: ""
+                on_press:
+                    if root.picker: root.picker.toggle_month_view()
 
-            BoxLayout:
-                size_hint_y: None
-                height: self.minimum_height
-                spacing: dp(8)
+            CDatePickerHeaderButton:
+                id: year_btn
+                text: ""
+                on_press:
+                    if root.picker: root.picker.toggle_year_view()
 
-                CLabel:
-                    id: year_label
-                    text: str(int(root.parent.current_year))
-                    size_hint: None, None
-                    size: self.texture_size
-                    text_size: None, self.texture_size[1]
-                    pos_hint: {"center_x": 0.5, "center_y": 0.5}
-                    weight_style: "SemiBold"
-
-                BoxLayout:
-                    size_hint_y: None
-                    height: self.minimum_height
-                    orientation: "vertical"
-
-                    UIShellButton:
-                        icon: "chevron--up"
-                        size: dp(12), dp(12)
-                        font_size: sp(8)
-                        on_press:
-                            root.parent.year_next()
-                    
-                    UIShellButton:
-                        icon: "chevron--down"
-                        size: dp(12), dp(12)
-                        font_size: sp(8)
-                        on_press:
-                            root.parent.year_prev()
-
-    UIShellButton:
+    CDatePickerNavButton:
+        id: next_btn
         icon: "chevron--right"
-        on_press: root.parent.month_next()
+        on_press:
+            if root.picker: root.picker.nav_next()
 
+
+<CDatePickerDayButton>:
+    canvas.after:
+        Color:
+            rgba: (app.text_on_color if self.selected else app.interactive) if (self.is_today and not self.disabled) else ((app.text_disabled) if (self.is_today and self.disabled) else [0, 0, 0, 0])
+        Rectangle:
+            pos: [self.center_x - dp(2), self.y + dp(4)]
+            size: dp(4), dp(4)
+    size_hint: 1, None
+    height: dp(40)
+    font_size: sp(14)
+    text_halign: "center"
+    bg_color: app.button_primary if (self.selected and not self.disabled) else app.transparent
+    bg_color_focus: app.button_primary if self.selected else app.transparent
+    active_color: app.button_primary_active if self.selected else app.layer_active_01
+    hover_color: app.button_primary_hover if self.selected else app.layer_hover_01
+    line_color_focus: app.focus if not self.disabled else app.transparent
+    inset_color_focus: app.focus_inset if (self.selected and not self.disabled) else app.transparent
+    bg_color_disabled: app.transparent
+    text_color: app.text_on_color if self.selected else (app.text_primary if self.is_current_month else app.text_secondary)
+    text_color_focus: app.text_on_color if self.selected else app.text_primary
+    text_color_hover: app.text_on_color if self.selected else app.text_primary
+    text_color_disabled: app.text_disabled
+
+
+<CDatePickerMonthView>:
+    size_hint: 1, None
+    height: dp(268)
+    cols: 3
+    rows: 4
+    spacing: dp(4)
+    padding: [dp(4), dp(4)]
+
+
+<CDatePickerYearView>:
+    size_hint: 1, None
+    height: dp(268)
+    cols: 3
+    rows: 4
+    spacing: dp(4)
+    padding: [dp(4), dp(4)]
+
+
+<CDatePickerOptionButton>:
+    canvas.after:
+        Color:
+            rgba: (app.text_on_color if self.selected else app.interactive) if (self.is_current and not self.disabled) else (app.text_disabled if (self.is_current and self.disabled) else [0, 0, 0, 0])
+        Rectangle:
+            pos: [self.center_x - dp(2), self.y + dp(12)]
+            size: dp(4), dp(4)
+    size_hint: 1, None
+    height: dp(62)
+    font_size: sp(14)
+    text_halign: "center"
+    bg_color: app.button_primary if (self.selected and not self.disabled) else app.transparent
+    bg_color_focus: app.button_primary if self.selected else app.transparent
+    active_color: app.button_primary_active if self.selected else app.layer_active_01
+    hover_color: app.button_primary_hover if self.selected else app.layer_hover_01
+    line_color_focus: app.focus if not self.disabled else app.transparent
+    inset_color_focus: app.focus_inset if (self.selected and not self.disabled) else app.transparent
+    bg_color_disabled: app.transparent
+    text_color: app.text_on_color if self.selected else app.text_primary
+    text_color_focus: app.text_on_color if self.selected else app.text_primary
+    text_color_hover: app.text_on_color if self.selected else app.text_primary
+    text_color_disabled: app.text_disabled
