@@ -156,9 +156,22 @@ Refer the documentation page for Build Instructions for different platforms.
 [Build Instructions - CarbonKivy docs](https://carbonkivy.readthedocs.io/en/latest/build_instructions/)
 
 ## Financial Contribution
-Contribute financially to CarbonKivy on Open Collective.
+CarbonKivy is maintained in the open under the MIT License. Sponsorship helps fund weekly maintenance, cross-platform testing (Desktop & Android), bug fixes, new Carbon components, and up-to-date documentation.
 
-[Open Collective - CarbonKivy](https://opencollective.com/CarbonKivy)
+- [GitHub Sponsors - CarbonKivy](https://github.com/sponsors/CarbonKivy)
+- [Open Collective - CarbonKivy](https://opencollective.com/CarbonKivy)
+- [PayPal - Kartavya Shukla](https://paypal.me/KARTAVYASHUKLA)
+
+### Sponsorship Tiers
+
+| Tier | Amount | Perks |
+| :--- | :--- | :--- |
+| **Supporter** | `$5 / mo` | Support ongoing maintenance + listed in README supporters |
+| **Builder** | `$20 / mo` | Priority issue triage, Discord supporter role & roadmap votes |
+| **Bronze Sponsor** | `$100 / mo` | Logo in `README.md` & docs + priority bug fixes |
+| **Company Partner** | `$250+ / mo` | Prominent logo placement + direct integration guidance |
+
+*Need a custom Kivy desktop or Android app built with CarbonKivy? Contact [novfensec@protonmail.com](mailto:novfensec@protonmail.com) for consulting or sponsored widget development.*
 
 ## Code Contributions
 We welcome contributions from the community! If you're interested in contributing to CarbonKivy or its documentation, please read our [Contributing Guidelines](https://github.com/CarbonKivy/CarbonKivy/blob/master/CONTRIBUTING.md).
