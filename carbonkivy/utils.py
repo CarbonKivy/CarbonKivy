@@ -203,6 +203,23 @@ class _Dict(DictProperty):
         return self[name]
 
 
+def get_widget_window_bounds(target: Any) -> tuple[float, float, float, float]:
+    """Return (left, bottom, right, top) of a widget in Window coordinates."""
+    # Widget.to_window(x, y) expects parent coordinates by default (initial=True),
+    # which works for both RelativeLayout and standard widgets.
+    x1, y1 = target.to_window(target.x, target.y)
+    x2, y2 = target.to_window(target.right, target.top)
+    return min(x1, x2), min(y1, y2), max(x1, x2), max(y1, y2)
+
+
+def point_in_widget(target: Any, pos: tuple[float, float]) -> bool:
+    """Return True if a Window-space point falls inside the given widget."""
+    if target is None or not target.get_root_window():
+        return False
+    left, bottom, right, top = get_widget_window_bounds(target)
+    return left <= pos[0] <= right and bottom <= pos[1] <= top
+
+
 # Feel free to override this const if you're designing for a device such as
 # a GNU/Linux tablet.
 DEVICE_TYPE = os.environ.get("devicetype", None)

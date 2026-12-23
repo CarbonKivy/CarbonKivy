@@ -26,7 +26,6 @@ from kivy.properties import (
     StringProperty,
 )
 from kivy.uix.behaviors import ButtonBehavior
-from kivy.uix.relativelayout import RelativeLayout
 from kivy.uix.widget import Widget
 
 from carbonkivy.behaviors import (
@@ -38,7 +37,7 @@ from carbonkivy.uix.boxlayout import CBoxLayout
 from carbonkivy.uix.button import CButton
 from carbonkivy.uix.gridlayout import CGridLayout
 from carbonkivy.uix.shell import UIShellButton
-from carbonkivy.utils import DEVICE_TYPE
+from carbonkivy.utils import DEVICE_TYPE, get_widget_window_bounds, point_in_widget
 
 
 def _coerce_int(value, fallback: int) -> int:
@@ -118,7 +117,7 @@ class CDatePickerDayButton(CButton, SelectableBehavior):
         if lbl:
             lbl.weight_style = "SemiBold" if (value or self.selected) else "Regular"
 
-    def on_press(self) -> None:
+    def on_press(self, *args) -> None:
         if self.disabled or self.is_empty or self.date is None:
             return
         if self.callback_selection:
@@ -155,7 +154,7 @@ class CDatePickerOptionButton(CButton, SelectableBehavior):
         if lbl:
             lbl.weight_style = "SemiBold" if (value or self.selected) else "Regular"
 
-    def on_press(self) -> None:
+    def on_press(self, *args) -> None:
         if self.disabled:
             return
         if self.callback_selection:
@@ -900,12 +899,10 @@ class CDatePicker(CBoxLayout, ElevationBehavior):
 
         margin = dp(8) if self.margin is None else self.margin
         gap = dp(8)
-        ox, oy = (0, 0) if isinstance(target, RelativeLayout) else target.pos
-        mx1, my1 = target.to_window(ox, oy)
-        mx2, my2 = target.to_window(ox + target.width, oy + target.height)
+        mx1, my1, mx2, my2 = get_widget_window_bounds(target)
         m_center_x = (mx1 + mx2) / 2
-        m_bottom = min(my1, my2)
-        m_top = max(my1, my2)
+        m_bottom = my1
+        m_top = my2
 
         pos_x = m_center_x - self.width / 2
         max_x = max(margin, Window.width - self.width - margin)
@@ -946,12 +943,7 @@ class CDatePicker(CBoxLayout, ElevationBehavior):
         self.pos = (pos_x, pos_y)
 
     def _point_in_master(self, pos: tuple[float, float]) -> bool:
-        if self.master is None or not self.master.get_root_window():
-            return False
-        ox, oy = (0, 0) if isinstance(self.master, RelativeLayout) else self.master.pos
-        x1, y1 = self.master.to_window(ox, oy)
-        x2, y2 = self.master.to_window(ox + self.master.width, oy + self.master.height)
-        return min(x1, x2) <= pos[0] <= max(x1, x2) and min(y1, y2) <= pos[1] <= max(y1, y2)
+        return point_in_widget(self.master, pos)
 
     def on_touch_down(self, touch):
         if not self.visibility:
@@ -1013,18 +1005,20 @@ class CDatePicker(CBoxLayout, ElevationBehavior):
             self._apply_view_mode()
             self._refresh_active_view()
 
-            if self.parent is None:
-                Window.add_widget(self)
-            if DEVICE_TYPE == "desktop":
-                if self.master is not None:
-                    self._unbind_listeners()
-                    self._bound_master = self.master
-                    self.master.bind(pos=self._reposition, size=self._reposition)
-                    Window.bind(on_resize=self._reposition)
-                    self.update_pos(self.master)
-                    Clock.schedule_once(self._reposition, 0)
+            if DEVICE_TYPE == "desktop" and self.master is not None:
+                self._unbind_listeners()
+                self._bound_master = self.master
+                self.update_pos(self.master)
+                if self.parent is None:
+                    Window.add_widget(self)
+                self.master.bind(pos=self._reposition, size=self._reposition)
+                Window.bind(on_resize=self._reposition)
+                Clock.schedule_once(self._reposition, 0)
             else:
-                self.pos_hint = {"center_x": 0.5, "center_y": 0.5}
+                if DEVICE_TYPE != "desktop":
+                    self.pos_hint = {"center_x": 0.5, "center_y": 0.5}
+                if self.parent is None:
+                    Window.add_widget(self)
         else:
             self._unbind_listeners()
             if self.parent is Window:
