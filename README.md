@@ -39,7 +39,7 @@ If you encounter any issues or have questions, feel free to reach out to the com
 ## Showcase
 
 <p align="center">
-    <img width="800" src="https://raw.githubusercontent.com/CarbonKivy/CarbonKivy-docs/master/docs/source/_static/images/carbondesignexamples.svg" style="border-radius:1em" 
+    <img width="800" src="https://raw.githubusercontent.com/CarbonKivy/CarbonKivy-docs/master/docs/source/_static/images/carbon1.png" style="border-radius:1em" 
         />
 </p>
 
@@ -148,8 +148,6 @@ Explore all 46 examples inside [`examples/`](examples) (or launch `Examples Gall
 - pygments
 
 ## Build Instructions
-
-![carbondesignexamples](https://raw.githubusercontent.com/CarbonKivy/CarbonKivy-docs/master/docs/source/_static/images/carbon1.png)
 
 Refer the documentation page for Build Instructions for different platforms.
 
