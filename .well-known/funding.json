@@ -1,0 +1,85 @@
+{
+    "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+    "version": "v1.1.1",
+    "entity": {
+        "type": "individual",
+        "role": "maintainer",
+        "name": "Kartavya Shukla",
+        "email": "novfensec@protonmail.com",
+        "description": "Independent software engineer and open-source maintainer building cross-platform Python UI toolkits, native C/C++ bindings, and systems tooling.",
+        "webpageUrl": {
+            "url": "https://novfensec.vercel.app/"
+        }
+    },
+    "projects": [
+        {
+            "guid": "carbonkivy",
+            "name": "CarbonKivy",
+            "description": "CarbonKivy is a Python library that integrates IBM's Carbon Design System with the Kivy framework.",
+            "webpageUrl": {
+                "url": "https://carbonkivy.readthedocs.io"
+            },
+            "repositoryUrl": {
+                "url": "https://github.com/CarbonKivy/CarbonKivy",
+                "wellKnown": "https://github.com/CarbonKivy/CarbonKivy/blob/master/.well-known/funding-manifest-urls"
+            },
+            "licenses": [
+                "spdx:MIT"
+            ],
+            "tags": [
+                "python",
+                "kivy",
+                "gui",
+                "ui-framework",
+                "design-system",
+                "cross-platform",
+                "glsl",
+                "developer-tools"
+            ]
+        }
+    ],
+    "funding": {
+        "channels": [
+            {
+                "guid": "github-sponsors",
+                "type": "payment-provider",
+                "address": "https://github.com/sponsors/CarbonKivy",
+                "description": "One-time or recurring sponsorship via GitHub Sponsors."
+            },
+            {
+                "guid": "open-collective",
+                "type": "payment-provider",
+                "address": "https://opencollective.com/CarbonKivy",
+                "description": "Transparent community contributions via Open Collective."
+            }
+        ],
+        "plans": [
+            {
+                "guid": "monthly-sustainability",
+                "status": "active",
+                "name": "Cross-Platform Maintenance & Component Development",
+                "description": "Funds consistent development hours for remaining Carbon components, GLSL shader compatibility across GPUs, documentation, and packaging/testing across Android, iOS, Windows, macOS, and Linux.",
+                "amount": 100,
+                "currency": "USD",
+                "frequency": "monthly",
+                "channels": [
+                    "github-sponsors",
+                    "open-collective"
+                ]
+            },
+            {
+                "guid": "one-time-support",
+                "status": "active",
+                "name": "One-Time Contribution",
+                "description": "Flexible one-time contribution of any amount to sustain CarbonKivy maintenance, bug fixes, and cross-platform builds.",
+                "amount": 0,
+                "currency": "USD",
+                "frequency": "one-time",
+                "channels": [
+                    "github-sponsors",
+                    "open-collective"
+                ]
+            }
+        ]
+    }
+}
